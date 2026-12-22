@@ -19,7 +19,7 @@ jobs:
         with:
           persist-credentials: false
       - id: validate
-        uses: HighBridgeDragon/skills-shared/actions/validate-skill@v2.0.0
+        uses: HighBridgeDragon/skills-shared/actions/validate-skill@v2.0.1
         with:
           skill-dir: jp-law
 
@@ -37,7 +37,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: HighBridgeDragon/skills-shared/actions/release-skill@v2.0.0
+      - uses: HighBridgeDragon/skills-shared/actions/release-skill@v2.0.1
         with:
           skill-dir: jp-law
           tag: ${{ needs.validate.outputs.tag }}

@@ -32,6 +32,6 @@ jobs:
           fetch-depth: 1
           # private は認証なしで fetch できず action の準備段階が失敗するため資格情報を残す（anthropics/claude-code-action#1711）
           persist-credentials: ${{ github.event.repository.private }}
-      - uses: HighBridgeDragon/skills-shared/actions/claude@v2.0.0
+      - uses: HighBridgeDragon/skills-shared/actions/claude@v2.0.1
         with:
           claude-code-oauth-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
