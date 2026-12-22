@@ -3,7 +3,60 @@
 # Docs: https://gh.io/actions-lockfile
 version: 'v0.0.3'
 workflows:
-    '.github/workflows/claude-code-review.yml': []
-    '.github/workflows/claude.yml': []
-    '.github/workflows/markdown-lint.yml': []
-    '.github/workflows/release.yml': []
+    '.github/workflows/claude-code-review.yml':
+        - 'actions/checkout@v7.0.1'
+        - 'highbridgedragon/skills-shared@v2.0.0'
+    '.github/workflows/claude.yml':
+        - 'actions/checkout@v7.0.1'
+        - 'highbridgedragon/skills-shared@v2.0.0'
+    '.github/workflows/markdown-lint.yml':
+        - 'actions/checkout@v7.0.1'
+        - 'highbridgedragon/skills-shared@v2.0.0'
+    '.github/workflows/release.yml':
+        - 'actions/checkout@v7.0.1'
+        - 'highbridgedragon/skills-shared@v2.0.0'
+    '.github/workflows/verify-lockfile.yml':
+        - 'actions/checkout@v7.0.1'
+        - 'github/gh-actions-lock@verify/v0.5.1'
+dependencies:
+    'actions/checkout@v7.0.1':
+        ref: 'v7.0.1'
+        commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
+        owner_id: 44036562
+        repo_id: 197814629
+    'anthropics/claude-code-action@v1.0.266':
+        ref: 'v1.0.266'
+        commit: 'sha1-d535f5172dec02b204866b393d6b20b9b2aaf98d'
+        owner_id: 76263028
+        repo_id: 986421638
+        uses:
+            - 'oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6'
+    'davidanson/markdownlint-cli2-action@v25.1.0':
+        ref: 'v25.1.0'
+        commit: 'sha1-3ce8f712b5d8f31acd8e201be6d97e3d2bb23eb7'
+        owner_id: 1828270
+        repo_id: 329203602
+    'flatt-security/setup-takumi-guard-npm@v1.4.0':
+        ref: 'v1.4.0'
+        commit: 'sha1-14f07d0cbc739b42a1b7c70a04c2b84cd1318ddd'
+        owner_id: 88821409
+        repo_id: 1160374496
+    'github/gh-actions-lock@verify/v0.5.1':
+        ref: 'verify/v0.5.1'
+        commit: 'sha1-5fa07d19c267d19e29f4341f10fdf7f516375038'
+        owner_id: 9919
+        repo_id: 1217640442
+    'highbridgedragon/skills-shared@v2.0.0':
+        ref: 'v2.0.0'
+        commit: 'sha1-700ffb7406fa6303cdc0d5924250795765944388'
+        owner_id: 38057616
+        repo_id: 1403760757
+        uses:
+            - 'anthropics/claude-code-action@v1.0.266'
+            - 'davidanson/markdownlint-cli2-action@v25.1.0'
+            - 'flatt-security/setup-takumi-guard-npm@v1.4.0'
+    'oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6':
+        ref: 'v2.2.0'
+        commit: 'sha1-0c5077e51419868618aeaa5fe8019c62421857d6'
+        owner_id: 108928776
+        repo_id: 512644635
