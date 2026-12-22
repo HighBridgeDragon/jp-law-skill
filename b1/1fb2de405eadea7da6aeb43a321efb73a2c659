@@ -1,0 +1,37 @@
+docs/VALIDATION_EXECUTION.md
+  s_86509c6aa7e9eb::t_6bf122da20c2a2 32,64,92,150,160,172,182,185,189,197
+docs/integration-test-guide.md
+  s_86509c6aa7e9eb::t_a6ffbd12a149f5 21
+docs/integration-test-results.md
+  s_86509c6aa7e9eb::t_afab39833f9347 10,20
+docs/superpowers/specs/2026-04-16-m1-research-plan-design.md
+  s_86509c6aa7e9eb::t_656e4c7e3c3300 16
+docs/validate-law-ids.md
+  s_86509c6aa7e9eb::t_88af08bd67f95e 21,27-28,66,75,80,85,91,98,106,110,118,123,129,133,152,160,194
+docs/validation-results.md
+  s_86509c6aa7e9eb::t_73a0baa35317ea 10
+jp-law/references/api-reference.md
+  s_86509c6aa7e9eb::t_20d68e228e518c 23,64,82,88,130,149,171,177,243,256,308,328,343,393,400,414,426,436,444,454,463,470,479
+jp-law/references/law-aliases.md
+  s_86509c6aa7e9eb::t_c742769ea76aa8 13,24,31,38,46,55,65,71,81,88,96,102
+jp-law/references/response-format.md
+  s_86509c6aa7e9eb::t_ff3dd17f4d4ca9 75,114,140,161,172,182,193,212,224,240,249,261,269,278,286,293,304,310
+jp-law/scripts/README.md
+  s_86509c6aa7e9eb::t_772ef7b017ba72 36,44,86,91,106,112,130,136,160,164,172-173,185,199,205,230,238
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b11fb2de405eadea7da6aeb43a321efb73a2c659",
+  "prompts": {},
+  "sessions": {
+    "s_86509c6aa7e9eb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3383d860-a187-49fc-9290-40b300422f7e",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Ryo Takahashi <38057616+HighBridgeDragon@users.noreply.github.com>"
+    }
+  }
+}
