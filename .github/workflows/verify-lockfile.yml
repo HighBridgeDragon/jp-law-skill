@@ -1,0 +1,23 @@
+name: Verify lockfile
+
+# actions.lock が workflow とずれていないか、固定した commit が上流で検証できるかを確かめる
+# 出典: https://github.com/github/gh-actions-lock
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    # 悪用された時の実行時間を制限する
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      # 実行するバイナリは action 同梱の checksums.json で照合される
+      - uses: github/gh-actions-lock@verify/v0.5.1
