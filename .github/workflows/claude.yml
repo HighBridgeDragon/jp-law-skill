@@ -14,12 +14,24 @@ permissions: {}
 
 jobs:
   claude:
-    uses: HighBridgeDragon/jp-skills-shared/.github/workflows/reusable-claude.yml@a2bb488c67b7b52a3c89f728fd346ba095534f12 # v1.0.2
+    if: |
+      (github.event_name == 'issue_comment' && contains(github.event.comment.body, '@claude')) ||
+      (github.event_name == 'pull_request_review_comment' && contains(github.event.comment.body, '@claude')) ||
+      (github.event_name == 'pull_request_review' && contains(github.event.review.body, '@claude')) ||
+      (github.event_name == 'issues' && (contains(github.event.issue.body, '@claude') || contains(github.event.issue.title, '@claude')))
+    runs-on: ubuntu-latest
     permissions:
       contents: write
       pull-requests: write
       issues: read
       id-token: write
       actions: read
-    secrets:
-      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 1
+          # private は認証なしで fetch できず action の準備段階が失敗するため資格情報を残す（anthropics/claude-code-action#1711）
+          persist-credentials: ${{ github.event.repository.private }}
+      - uses: HighBridgeDragon/skills-shared/actions/claude@v2.0.0
+        with:
+          claude-code-oauth-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
