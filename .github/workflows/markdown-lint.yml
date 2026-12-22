@@ -7,7 +7,11 @@ permissions: {}
 
 jobs:
   lint:
-    uses: HighBridgeDragon/jp-skills-shared/.github/workflows/reusable-markdown-lint.yml@a2bb488c67b7b52a3c89f728fd346ba095534f12 # v1.0.2
+    runs-on: ubuntu-latest
     permissions:
       contents: read
-      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: HighBridgeDragon/skills-shared/actions/markdown-lint@v2.0.0

@@ -8,9 +8,36 @@ on:
 permissions: {}
 
 jobs:
+  validate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      tag: ${{ steps.validate.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - id: validate
+        uses: HighBridgeDragon/skills-shared/actions/validate-skill@v2.0.0
+        with:
+          skill-dir: jp-law
+
+  # main への push の時だけ、未公開の版なら Release を作る
   release:
-    uses: HighBridgeDragon/jp-skills-shared/.github/workflows/reusable-release.yml@21ddeae5a664911871ea8dba45be49888c9d7895 # v1.0.3
+    needs: validate
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
     permissions:
       contents: write
-    with:
-      skill-dir: jp-law
+    concurrency:
+      group: skill-release
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: HighBridgeDragon/skills-shared/actions/release-skill@v2.0.0
+        with:
+          skill-dir: jp-law
+          tag: ${{ needs.validate.outputs.tag }}
