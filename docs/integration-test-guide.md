@@ -18,7 +18,7 @@ Claude Code 上で `jp-law` スキルを読み込み、実ユースケース 6 �
 ## 前提環境
 
 | 項目 | 推奨値 |
-|---|---|
+| --- | --- |
 | Claude Code | v1.x 以降（プラグイン経由でスキル読み込み可能なバージョン） |
 | OS | Windows 11 / macOS / Linux のいずれか |
 | シェル | bash（Windows の場合 Git Bash または WSL） |

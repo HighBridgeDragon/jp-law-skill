@@ -20,7 +20,7 @@ OpenAPI spec: `https://laws.e-gov.go.jp/api/2/swagger-ui/lawapi-v2.yaml`
 ### Query Parameters
 
 | パラメータ | 型 | 必須 | 説明 |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `law_id` | string | - | 法令ID（部分一致） |
 | `law_num` | string | - | 法令番号（部分一致）例: `昭和二十二年政令第十六号` |
 | `law_num_era` | string (enum) | - | 元号。`Meiji` `Taisho` `Showa` `Heisei` `Reiwa` |
@@ -61,7 +61,7 @@ OpenAPI spec: `https://laws.e-gov.go.jp/api/2/swagger-ui/lawapi-v2.yaml`
 ```
 
 | フィールド | 型 | 説明 |
-|---|---|---|
+| --- | --- | --- |
 | `total_count` | integer | 検索条件にマッチした全件数（limit/offset 適用前） |
 | `count` | integer | 返却件数（limit/offset 適用後） |
 | `next_offset` | integer\|null | 次ページの offset 値。末尾到達時は `null` |
@@ -79,13 +79,13 @@ OpenAPI spec: `https://laws.e-gov.go.jp/api/2/swagger-ui/lawapi-v2.yaml`
 ### Path Parameters
 
 | パラメータ | 型 | 必須 | 説明 |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `law_id_or_num_or_revision_id` | string | **YES** | 法令ID、法令番号、または法令履歴ID（完全一致） |
 
 ### Query Parameters
 
 | パラメータ | 型 | 必須 | 説明 |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `asof` | date | - | 法令の時点。law_revision_id 指定時は無視 |
 | `elm` | string | - | 取得する法令本文の要素指定。例: `MainProvision-Article_1-Paragraph_1` |
 | `response_format` | string (enum) | - | `json` or `xml` |
@@ -127,7 +127,7 @@ OpenAPI spec: `https://laws.e-gov.go.jp/api/2/swagger-ui/lawapi-v2.yaml`
 ```
 
 | フィールド | 型 | 説明 |
-|---|---|---|
+| --- | --- | --- |
 | `attached_files_info` | object\|null | 添付ファイル情報。添付がない場合は `null` |
 | `law_info` | object | 法令基本情報 |
 | `revision_info` | object | 改正履歴情報 |
@@ -146,7 +146,7 @@ XML タグ名がキーとなるネスト構造。インライン要素（Ruby �
 要素を `-`（ハイフン）で結合して階層を指定する。
 
 | 要素 | 意味 | 指定例 |
-|---|---|---|
+| --- | --- | --- |
 | `MainProvision` | 本則 | `MainProvision[1]` |
 | `Part` | 編 | `Part_1` |
 | `Chapter` | 章 | `Chapter_1` |
@@ -168,13 +168,13 @@ XML タグ名がキーとなるネスト構造。インライン要素（Ruby �
 ### Path Parameters
 
 | パラメータ | 型 | 必須 | 説明 |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `law_id_or_num` | string | **YES** | 法令ID または 法令番号（完全一致） |
 
 ### Query Parameters
 
 | パラメータ | 型 | 必須 | 説明 |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `law_title` | string | - | 法令名（部分一致）。`/正規表現/` で囲むと正規表現による完全一致 |
 | `law_title_kana` | string | - | 法令名読み（部分一致） |
 | `amendment_date_from` | date | - | 改正法令施行期日（以後） |
@@ -240,7 +240,7 @@ XML タグ名がキーとなるネスト構造。インライン要素（Ruby �
 ```
 
 | フィールド | 型 | 説明 |
-|---|---|---|
+| --- | --- | --- |
 | `law_info` | object | 法令基本情報 |
 | `revisions[]` | array | 改正履歴の配列（新しい順） |
 
@@ -253,7 +253,7 @@ XML タグ名がキーとなるネスト構造。インライン要素（Ruby �
 ### Query Parameters
 
 | パラメータ | 型 | 必須 | 説明 |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `keyword` | string | **YES** | 検索キーワード。ワイルドカード(`*`, `?`)、AND/OR/NOT 検索対応 |
 | `law_num` | string | - | 法令番号（部分一致） |
 | `law_num_era` | string (enum) | - | 元号 |
@@ -305,7 +305,7 @@ XML タグ名がキーとなるネスト構造。インライン要素（Ruby �
 ```
 
 | フィールド | 型 | 説明 |
-|---|---|---|
+| --- | --- | --- |
 | `total_count` | integer | キーワードにヒットした法令の総件数 |
 | `sentence_count` | integer | 返却された `sentences` の `position` 数の総和 |
 | `next_offset` | integer\|null | 次ページの offset 値。末尾到達時は `null` |
@@ -325,7 +325,7 @@ XML タグ名がキーとなるネスト構造。インライン要素（Ruby �
 改正履歴に依存しない法令のメタ情報。
 
 | フィールド | 型 | 説明 |
-|---|---|---|
+| --- | --- | --- |
 | `law_type` | string | 法令種別 |
 | `law_id` | string | 法令ID（例: `129AC0000000089`） |
 | `law_num` | string | 法令番号（例: `明治二十九年法律第八十九号`） |
@@ -340,7 +340,7 @@ XML タグ名がキーとなるネスト構造。インライン要素（Ruby �
 法令の改正履歴に関する情報。`/laws` では `revision_info` と `current_revision_info` の両方で使用。
 
 | フィールド | 型 | 説明 |
-|---|---|---|
+| --- | --- | --- |
 | `law_revision_id` | string | 法令履歴ID（例: `129AC0000000089_20260401_506AC0000000033`） |
 | `law_type` | string | 法令種別 |
 | `law_title` | string | 法令名 |
@@ -390,14 +390,14 @@ XML タグ名がキーとなるネスト構造。インライン要素（Ruby �
 ```
 
 | フィールド | 型 | 説明 |
-|---|---|---|
+| --- | --- | --- |
 | `code` | string | エラーコード（`400xxx` はクライアントエラー、`500xxx` はサーバエラー） |
 | `message` | string | エラーメッセージ（日本語） |
 
 確認されたエラーコード例:
 
 | code | message |
-|---|---|
+| --- | --- |
 | `400001` | 法令種別（law_type、law_num_type）が誤っています。 |
 | `400004` | 日付（asof等）が誤っています。 |
 | `400043` | 法令ID、法令番号、又は法令履歴ID（law_id_or_num_or_revision_id）が誤っています。 |
@@ -411,7 +411,7 @@ XML タグ名がキーとなるネスト構造。インライン要素（Ruby �
 ### law_type / law_num_type
 
 | 値 | 説明 |
-|---|---|
+| --- | --- |
 | `Constitution` | 憲法 |
 | `Act` | 法律 |
 | `CabinetOrder` | 政令 |
@@ -423,7 +423,7 @@ XML タグ名がキーとなるネスト構造。インライン要素（Ruby �
 ### law_num_era
 
 | 値 | 説明 |
-|---|---|
+| --- | --- |
 | `Meiji` | 明治 |
 | `Taisho` | 大正 |
 | `Showa` | 昭和 |
@@ -433,7 +433,7 @@ XML タグ名がキーとなるネスト構造。インライン要素（Ruby �
 ### amendment_type
 
 | 値 | 説明 |
-|---|---|
+| --- | --- |
 | `1` | 新規 |
 | `3` | 被改正 |
 | `8` | 廃止 |
@@ -441,7 +441,7 @@ XML タグ名がキーとなるネスト構造。インライン要素（Ruby �
 ### repeal_status
 
 | 値 | 説明 |
-|---|---|
+| --- | --- |
 | `None` | 廃止・失効等の状態なし |
 | `Repeal` | 廃止 |
 | `Expire` | 失効 |
@@ -451,7 +451,7 @@ XML タグ名がキーとなるネスト構造。インライン要素（Ruby �
 ### current_revision_status
 
 | 値 | 説明 |
-|---|---|
+| --- | --- |
 | `CurrentEnforced` | 現施行法令 |
 | `UnEnforced` | 未施行法令 |
 | `PreviousEnforced` | 過去施行法令 |
@@ -460,14 +460,14 @@ XML タグ名がキーとなるネスト構造。インライン要素（Ruby �
 ### mission
 
 | 値 | 説明 |
-|---|---|
+| --- | --- |
 | `New` | 新規制定または被改正法令 |
 | `Partial` | 一部改正法令 |
 
 ### 改正区分の判別方法
 
 | 改正区分 | 条件 |
-|---|---|
+| --- | --- |
 | 新規制定 | `amendment_type` = `1` かつ `mission` = `New` |
 | 一部改正 | `mission` = `Partial` |
 | 被改正法 | `amendment_type` = `3` かつ `mission` = `New` |
@@ -476,7 +476,7 @@ XML タグ名がキーとなるネスト構造。インライン要素（Ruby �
 ### category_cd（事項別分類コード）
 
 | コード | 分類 | コード | 分類 |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `001` | 憲法 | `026` | 統計 |
 | `002` | 刑事 | `027` | 都市計画 |
 | `003` | 財務通則 | `028` | 教育 |

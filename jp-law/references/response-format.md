@@ -72,7 +72,7 @@ description: law_full_textのtag/attr/children再帰構造とタグ一覧
 
 ## 全体の階層構造
 
-```
+```text
 Law
 ├── LawNum                          法令番号テキスト
 └── LawBody
@@ -111,7 +111,7 @@ Law
 
 ## 条文内部の構造
 
-```
+```text
 Article
 ├── ArticleCaption                  見出し（括弧付き）例:「（不法行為による損害賠償）」
 ├── ArticleTitle                    条名 例:「第七百九条」
@@ -137,7 +137,7 @@ Article
 
 ## 表・その他の構造
 
-```
+```text
 TableStruct
 ├── TableStructTitle                表題（任意）
 ├── Table
@@ -158,7 +158,7 @@ ArithFormula                        算式
 ### 法令全体
 
 | タグ | 説明 |
-|------|------|
+| --- | --- |
 | `Law` | ルートノード |
 | `LawNum` | 法令番号（テキスト） |
 | `LawBody` | 法令本体 |
@@ -169,7 +169,7 @@ ArithFormula                        算式
 ### 目次
 
 | タグ | 説明 |
-|------|------|
+| --- | --- |
 | `TOC` | 目次 |
 | `TOCLabel` | 「目次」ラベル |
 | `TOCPart` / `TOCChapter` / `TOCSection` / `TOCSubsection` / `TOCDivision` | 目次内の編/章/節/款/目 |
@@ -179,7 +179,7 @@ ArithFormula                        算式
 ### 本則の構造単位
 
 | タグ | 説明 |
-|------|------|
+| --- | --- |
 | `MainProvision` | 本則 |
 | `Part` / `PartTitle` | 編 |
 | `Chapter` / `ChapterTitle` | 章 |
@@ -190,7 +190,7 @@ ArithFormula                        算式
 ### 条文
 
 | タグ | 説明 |
-|------|------|
+| --- | --- |
 | `Article` | 条 |
 | `ArticleCaption` | 条の見出し |
 | `ArticleTitle` | 条名（「第一条」等） |
@@ -209,7 +209,7 @@ ArithFormula                        算式
 ### 附則・別表
 
 | タグ | 説明 |
-|------|------|
+| --- | --- |
 | `SupplProvision` | 附則 |
 | `SupplProvisionLabel` | 「附則」ラベル |
 | `SupplProvisionAppdxTable` | 附則別表 |
@@ -221,7 +221,7 @@ ArithFormula                        算式
 ### 表・書式
 
 | タグ | 説明 |
-|------|------|
+| --- | --- |
 | `TableStruct` | 表構造の外枠 |
 | `TableStructTitle` | 表題 |
 | `Table` | 表本体 |
@@ -237,7 +237,7 @@ ArithFormula                        算式
 ### インライン要素
 
 | タグ | 説明 |
-|------|------|
+| --- | --- |
 | `Ruby` | ルビ（親文字とRtを含む） |
 | `Rt` | ルビテキスト |
 
@@ -246,7 +246,7 @@ ArithFormula                        算式
 ### Law ルートノードの属性
 
 | 属性 | 例 | 説明 |
-|------|-----|------|
+| --- | --- | --- |
 | `Lang` | `"ja"` | 言語 |
 | `Era` | `"Meiji"`, `"Showa"` | 元号（英語） |
 | `Year` | `"29"` | 元号年 |
@@ -258,7 +258,7 @@ ArithFormula                        算式
 ### LawTitle の属性
 
 | 属性 | 例 | 説明 |
-|------|-----|------|
+| --- | --- | --- |
 | `Kana` | `"みんぽう"` | 読み仮名 |
 | `Abbrev` | `""` | 略称 |
 | `AbbrevKana` | `""` | 略称読み |
@@ -266,7 +266,7 @@ ArithFormula                        算式
 ### 構造単位・条文の属性
 
 | 属性 | 例 | 説明 |
-|------|-----|------|
+| --- | --- | --- |
 | `Num` | `"709"`, `"1"`, `"398_22"` | 番号（枝番はアンダースコア区切り） |
 | `OldNum` | `"true"` | 旧番号体系であることを示す |
 | `Delete` | `"true"` | 削除済みの条項 |
@@ -275,7 +275,7 @@ ArithFormula                        算式
 ### Sentence の属性
 
 | 属性 | 例 | 説明 |
-|------|-----|------|
+| --- | --- | --- |
 | `Num` | `"1"`, `"2"` | 文番号（項内の第何文か） |
 | `Function` | `"main"`, `"proviso"` | 本文 or ただし書き |
 | `WritingMode` | `"vertical"` | 縦書き指定 |
@@ -283,14 +283,14 @@ ArithFormula                        算式
 ### SupplProvision の属性
 
 | 属性 | 例 | 説明 |
-|------|-----|------|
+| --- | --- | --- |
 | `AmendLawNum` | `"平成一八年六月二一日法律第七八号"` | 改正法令番号 |
 | `Extract` | `"true"` | 抄 |
 
 ### TableColumn の属性
 
 | 属性 | 例 | 説明 |
-|------|-----|------|
+| --- | --- | --- |
 | `BorderTop` | `"none"` | 上罫線 |
 | `BorderBottom` | `"none"` | 下罫線 |
 | `BorderLeft` | `"none"` | 左罫線 |
@@ -301,13 +301,13 @@ ArithFormula                        算式
 ### RemarksLabel の属性
 
 | 属性 | 例 | 説明 |
-|------|-----|------|
+| --- | --- | --- |
 | `LineBreak` | `"true"` | 改行あり |
 
 ### OldStyle
 
 | 属性 | 例 | 説明 |
-|------|-----|------|
+| --- | --- | --- |
 | `OldStyle` | `"false"` | 旧形式かどうか |
 
 ## 実データ例: 民法第709条
