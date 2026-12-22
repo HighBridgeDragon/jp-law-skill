@@ -7,7 +7,7 @@ Issue [#14](https://github.com/HighBridgeDragon/jp-law-skill/issues/14)「スキ
 ## 実行環境
 
 | 項目 | 値 |
-|---|---|
+| --- | --- |
 | 実行日時 | 2026-05-05 |
 | 実行者 | Ryo Takahashi（Claude Code エージェント実行） |
 | Claude Code バージョン | 2.1.119 |
@@ -17,7 +17,7 @@ Issue [#14](https://github.com/HighBridgeDragon/jp-law-skill/issues/14)「スキ
 ## サマリー
 
 | 項目 | 値 |
-|---|---|
+| --- | --- |
 | 総ケース数 | 6 |
 | PASS | 6 |
 | FAIL | 0 |

@@ -29,7 +29,7 @@ bash scripts/validate-law-ids.sh
 
 すべての法令IDが有効な場合:
 
-```
+```text
 ===========================================
 law-aliases.md 法令ID検証スクリプト
 ===========================================
@@ -61,7 +61,7 @@ law-aliases.md 法令ID検証スクリプト
 
 無効な法令IDがある場合:
 
-```
+```text
 [OK] 321CONSTITUTION - 日本国憲法
 [NG] INVALID123456789 - HTTP 400 - 法令ID、法令番号、又は法令履歴IDが誤っています。
 ...
@@ -89,6 +89,7 @@ bash scripts/search-laws.sh "正式な法令名"
 ```
 
 例:
+
 ```bash
 bash scripts/search-laws.sh "個人情報の保護に関する法律"
 ```
@@ -146,6 +147,7 @@ bash scripts/fetch-revisions.sh 129AC0000000089
 ```
 
 正常なレスポンス例:
+
 ```json
 {
   "law_id": "129AC0000000089",
@@ -155,6 +157,7 @@ bash scripts/fetch-revisions.sh 129AC0000000089
 ```
 
 エラーレスポンス例:
+
 ```json
 {
   "code": "400043",
@@ -166,7 +169,7 @@ bash scripts/fetch-revisions.sh 129AC0000000089
 
 ### ネットワークエラー
 
-```
+```text
 エラー: e-Gov API にアクセスできません
 
 以下を確認してください:
@@ -176,11 +179,14 @@ bash scripts/fetch-revisions.sh 129AC0000000089
 ```
 
 **対処法**:
+
 1. インターネット接続を確認
 2. プロキシ設定が必要な場合、環境変数を設定:
+
    ```bash
    export https_proxy=http://proxy.example.com:8080
    ```
+
 3. 企業ネットワークの場合、ネットワーク管理者に確認
 
 ### API制限
@@ -188,6 +194,7 @@ bash scripts/fetch-revisions.sh 129AC0000000089
 大量のリクエストを短時間に送信すると、一時的にアクセスが制限される可能性があります。
 
 **対処法**:
+
 - スクリプトは0.5秒間隔でリクエストを送信します（既に対策済み）
 - エラーが発生した場合、数分待ってから再実行
 

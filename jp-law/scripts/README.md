@@ -33,6 +33,7 @@ bash scripts/fetch-law.sh [--max-time SEC] [--asof YYYY-MM-DD] [--text] <law_id>
 ```
 
 **パラメータ:**
+
 - `--max-time SEC`: curl の最大実行時間（秒、オプション、デフォルト: 30）
 - `--asof YYYY-MM-DD`: 取得する時点（オプション、省略時は現行版）。形式外の日付は usage を返して終了する
 - `--text`: raw JSON の代わりに条文テキストを整形出力する（オプション、人が読む場面向け）
@@ -40,6 +41,7 @@ bash scripts/fetch-law.sh [--max-time SEC] [--asof YYYY-MM-DD] [--text] <law_id>
 - `elm`: 取得する要素ID（オプション）
 
 **例:**
+
 ```bash
 # 民法全文を取得
 bash scripts/fetch-law.sh 129AC0000000089
@@ -81,10 +83,12 @@ bash scripts/fetch-revisions.sh [--max-time SEC] <law_id>
 ```
 
 **パラメータ:**
+
 - `--max-time SEC`: curl の最大実行時間（秒、オプション、デフォルト: 30）
 - `law_id`: 法令ID（必須）
 
 **例:**
+
 ```bash
 # 民法の改正履歴を取得
 bash scripts/fetch-revisions.sh 129AC0000000089
@@ -99,11 +103,13 @@ bash scripts/search-laws.sh [--max-time SEC] <law_title> [limit]
 ```
 
 **パラメータ:**
+
 - `--max-time SEC`: curl の最大実行時間（秒、オプション、デフォルト: 30）
 - `law_title`: 検索する法令名（必須）
 - `limit`: 取得件数の上限（オプション、デフォルト: 10）
 
 **例:**
+
 ```bash
 # 「民法」を検索
 bash scripts/search-laws.sh 民法
@@ -121,11 +127,13 @@ bash scripts/search-keyword.sh [--max-time SEC] <keyword> [limit]
 ```
 
 **パラメータ:**
+
 - `--max-time SEC`: curl の最大実行時間（秒、オプション、デフォルト: 30）
 - `keyword`: 検索キーワード（必須）
 - `limit`: 取得件数の上限（オプション、デフォルト: 10）
 
 **例:**
+
 ```bash
 # 「個人情報」を含む条文を検索
 bash scripts/search-keyword.sh 個人情報
@@ -149,9 +157,11 @@ bash scripts/validate-law-ids.sh [--max-time SEC]
 ```
 
 **パラメータ:**
+
 - `--max-time SEC`: ループ内 curl の最大実行時間（秒、オプション、デフォルト: 30）
 
 **機能:**
+
 - law-aliases.mdから全law_idを自動抽出
 - 各law_idに対してGET /law_revisions/{law_id}を実行
 - HTTP 200が返ることを確認
@@ -159,7 +169,8 @@ bash scripts/validate-law-ids.sh [--max-time SEC]
 - 検証結果のサマリーを出力
 
 **出力例:**
-```
+
+```text
 [OK] 321CONSTITUTION - 日本国憲法
 [OK] 129AC0000000089 - 民法
 [NG] INVALID123456789 - HTTP 400 - 法令IDが誤っています
@@ -171,6 +182,7 @@ bash scripts/validate-law-ids.sh [--max-time SEC]
 ```
 
 **注意:**
+
 - インターネット接続が必要
 - e-Gov APIへのアクセスが必要
 - 全38件の検証には約20秒かかります（API負荷軽減のため0.5秒間隔）
@@ -184,11 +196,13 @@ bash scripts/extract-law-ids.sh
 ```
 
 **機能:**
+
 - law-aliases.mdをパース
 - カテゴリ別に整理して法令IDを出力
 - Markdown形式で出力
 
 **用途:**
+
 - 法令ID一覧の確認
 - ドキュメント生成
 - 手動検証の参考資料
@@ -213,6 +227,7 @@ bash scripts/extract-law-ids.sh
 ### "Could not resolve host" エラー
 
 DNSが解決できない場合:
+
 1. インターネット接続を確認
 2. プロキシ設定を確認
 3. ファイアウォール設定を確認
@@ -220,6 +235,7 @@ DNSが解決できない場合:
 ### "法令IDが誤っています" エラー
 
 law_idが無効な場合:
+
 1. law-aliases.mdの記載を確認
 2. search-laws.shで正しいlaw_idを検索
 3. e-Gov APIの仕様変更を確認
