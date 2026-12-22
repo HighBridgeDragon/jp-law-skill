@@ -1,0 +1,27 @@
+.github/workflows/claude-code-review.yml
+  s_86509c6aa7e9eb::t_f5db8849f77a51 11-12,17-25
+.github/workflows/claude.yml
+  s_86509c6aa7e9eb::t_838cf502616f7d 17-22,29-37
+.github/workflows/markdown-lint.yml
+  s_86509c6aa7e9eb::t_f640b81628b6d1 10,13-17
+.github/workflows/release.yml
+  s_86509c6aa7e9eb::t_d40b935c341a1a 11-26,28-30,33-43
+docs/install.md
+  s_86509c6aa7e9eb::t_d825184c2eabb6 19,43
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0dd839ba23be03de617377abeb7d48e265a7b648",
+  "prompts": {},
+  "sessions": {
+    "s_86509c6aa7e9eb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3383d860-a187-49fc-9290-40b300422f7e",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Ryo Takahashi <38057616+HighBridgeDragon@users.noreply.github.com>"
+    }
+  }
+}
